@@ -46,6 +46,8 @@ export default class GameScene extends Phaser.Scene {
         this.load.image('ui_progress_bar_bg_freeze', 'assets/gameplay/ui_progress_bar_bg_freeze.png');
         this.load.image('ui_btn_pause', 'assets/gameplay/ui_btn_pause.png');
         this.load.image('reward', 'assets/gameplay/REWARD.png');
+        this.load.image('ui_btn_play', 'assets/start_menu/ui_btn_play.png');
+        this.load.image('ui_btn_exit', 'assets/gameplay/ui_btn_exit.png');
 
         this.load.audio('bgm', 'assets/audio/bgm.wav');
         this.load.audio('collect_good', 'assets/audio/collect_good.wav');

@@ -79,38 +79,74 @@ export default class HUDScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         // Resume Button
-        const resumeBtn = this.add.text(width / 2, height * 0.5, 'ПРОДОВЖИТИ', {
-            fontSize: '60px',
-            color: '#00ff00',
-            stroke: '#000',
-            strokeThickness: 6,
-            fontFamily: 'sans-serif',
-            fontStyle: 'bold'
-        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+        const resumeBtn = this.add.image(width / 2, height * 0.5, 'ui_btn_play')
+            .setInteractive({ useHandCursor: true })
+            .setScale(1.2);
 
-        resumeBtn.on('pointerdown', () => resumeBtn.setAlpha(0.7));
+        const baseScale = 1.2;
+
+        resumeBtn.on('pointerover', () => {
+            this.tweens.add({
+                targets: resumeBtn,
+                scaleX: baseScale * 1.05,
+                scaleY: baseScale * 1.05,
+                duration: 100,
+                ease: 'Power1'
+            });
+        });
+
+        resumeBtn.on('pointerout', () => {
+            this.tweens.add({
+                targets: resumeBtn,
+                scaleX: baseScale,
+                scaleY: baseScale,
+                duration: 100,
+                ease: 'Power1'
+            });
+        });
+
+        resumeBtn.on('pointerdown', () => {
+            resumeBtn.setAlpha(0.8);
+        });
+
         resumeBtn.on('pointerup', () => {
             resumeBtn.setAlpha(1);
             this.togglePause();
         });
-        resumeBtn.on('pointerout', () => resumeBtn.setAlpha(1));
 
         // Menu Button
-        const menuBtn = this.add.text(width / 2, height * 0.65, 'ГОЛОВНЕ МЕНЮ', {
-            fontSize: '60px',
-            color: '#ff0000',
-            stroke: '#000',
-            strokeThickness: 6,
-            fontFamily: 'sans-serif',
-            fontStyle: 'bold'
-        }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+        const menuBtn = this.add.image(width / 2, height * 0.65, 'ui_btn_exit')
+            .setInteractive({ useHandCursor: true })
+            .setScale(1.2);
 
-        menuBtn.on('pointerdown', () => menuBtn.setAlpha(0.7));
+        menuBtn.on('pointerover', () => {
+            this.tweens.add({
+                targets: menuBtn,
+                scaleX: baseScale * 1.05,
+                scaleY: baseScale * 1.05,
+                duration: 100,
+                ease: 'Power1'
+            });
+        });
+
+        menuBtn.on('pointerout', () => {
+            this.tweens.add({
+                targets: menuBtn,
+                scaleX: baseScale,
+                scaleY: baseScale,
+                duration: 100,
+                ease: 'Power1'
+            });
+        });
+
+        menuBtn.on('pointerdown', () => {
+            menuBtn.setAlpha(0.8);
+        });
+
         menuBtn.on('pointerup', () => {
             menuBtn.setAlpha(1);
             this.quitToMenu();
         });
-        menuBtn.on('pointerout', () => menuBtn.setAlpha(1));
 
         this.pauseContainer.add([bg, titleText, resumeBtn, menuBtn]);
     }
