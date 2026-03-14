@@ -45,15 +45,20 @@ export default class GameScene extends Phaser.Scene {
         this.load.image('ui_progress_bar_bg', 'assets/gameplay/ui_progress_bar_bg.png');
         this.load.image('ui_progress_bar_bg_freeze', 'assets/gameplay/ui_progress_bar_bg_freeze.png');
         this.load.image('ui_btn_pause', 'assets/gameplay/ui_btn_pause.png');
+        this.load.image('ui_btn_restart', 'assets/gameplay/ui_btn_restart.png');
         this.load.image('reward', 'assets/gameplay/REWARD.png');
+        this.load.image('sunlight', 'assets/fx/light_REWARD.webp');
         this.load.image('ui_btn_play', 'assets/start_menu/ui_btn_play.png');
         this.load.image('ui_btn_exit', 'assets/gameplay/ui_btn_exit.png');
 
         this.load.audio('bgm', 'assets/audio/bgm.wav');
-        this.load.audio('collect_good', 'assets/audio/collect_good.wav');
+        this.load.audio('collect_good', 'assets/audio/collect_good.mp3');
         this.load.audio('collect_bad', 'assets/audio/collect_bad.wav');
         this.load.audio('freeze', 'assets/audio/freeze.wav');
-        this.load.audio('victory', 'assets/audio/victory.wav');
+        this.load.audio('victory', 'assets/audio/victory.mp3');
+        this.load.audio('bees_sound', 'assets/audio/bees_sound.mp3');
+        this.load.audio('wind', 'assets/audio/wind.mp3');
+        this.load.audio('menu_music', 'assets/audio/menu_music.mp3');
     }
 
     // ── Setup ─────────────────────────────────────────────────────────────────
@@ -86,8 +91,14 @@ export default class GameScene extends Phaser.Scene {
         // Cleanup all systems on scene shutdown (restart also triggers shutdown first)
         this.events.on('shutdown', this._cleanup, this);
 
-        // Play BGM
-        this.sound.play('bgm', { loop: true, volume: 0.3 });
+        // Ensure Menu Music is playing (Manage persistence)
+        const music = this.sound.get('menu_music');
+        if (!music || !music.isPlaying) {
+            this.sound.play('menu_music', { loop: true, volume: 0.5 });
+        }
+
+        // Play BGM (Removed by user request)
+        // this.sound.play('bgm', { loop: true, volume: 0.3 });
 
         // Launch HUD
         this.scene.launch('HUDScene');

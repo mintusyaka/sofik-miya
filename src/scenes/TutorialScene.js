@@ -5,11 +5,7 @@ export default class TutorialScene extends Phaser.Scene {
 
     preload() {
         this.load.image('ui_panel', 'assets/tutorial/ui_panel.png');
-        this.load.image('item_good', 'assets/gameplay/item_good.png');
-        this.load.image('item_bad', 'assets/gameplay/item_bad.png');
-        this.load.image('slow_icon', 'assets/gameplay/ui_timer_icon_slow.png');
-        this.load.image('freeze', 'assets/gameplay/freeze.png');
-        this.load.image('freeze_icon', 'assets/gameplay/ui_timer_icon_freeze.png');
+        this.load.image('tips', 'assets/tutorial/tips.png');
         this.load.image('btn_play', 'assets/start_menu/ui_btn_play.png');
     }
 
@@ -120,36 +116,16 @@ export default class TutorialScene extends Phaser.Scene {
     }
 
     buildContent(w, h) {
-        // Layout 3 items vertically
-        const startY = -h * 0.25;
-        const spacingY = h * 0.25;
+        // Add the tips image centered in the container (0,0 in container space is panel center)
+        const tips = this.add.image(0, 0, 'tips');
 
-        // Base text style: #4A2B11 would look like ink on parchment, but we can stick to white/yellow depending on panel color. The panel is likely wooden or parchment. Let's use white with stroke for readability.
-        const textStyle = {
-            fontSize: '40px',
-            color: '#fff',
-            stroke: '#000',
-            strokeThickness: 5,
-            fontFamily: 'sans-serif',
-            fontStyle: 'bold',
-            align: 'left',
-            wordWrap: { width: w * 0.3 }
-        };
+        // Scale to fit nicely with some padding (e.g., 85% of panel width/height)
+        const scale = Math.min(
+            (w * 0.7) / tips.width,
+            (h * 0.7) / tips.height
+        );
+        tips.setScale(scale);
 
-        // Item 1: Good (+10 points)
-        const item1 = this.add.image(-w * 0.25, startY, 'item_good').setScale(1);
-        const text1 = this.add.text(-w * 0.05, startY, '+10 очок', textStyle).setOrigin(0, 0.5);
-
-        // Item 2: Bad (slow down)
-        const item2 = this.add.image(-w * 0.25, startY + spacingY, 'item_bad').setScale(1);
-        const icon2 = this.add.image(item2.x + 100, item2.y - 100, 'slow_icon').setScale(0.5);
-        const text2 = this.add.text(-w * 0.05, startY + spacingY, 'сповільнює персонажа', textStyle).setOrigin(0, 0.5);
-
-        // Item 3: Freeze (freeze all items 5s)
-        const item3 = this.add.image(-w * 0.25, startY + spacingY * 2, 'freeze').setScale(1);
-        const icon3 = this.add.image(item3.x + 100, item3.y - 100, 'freeze_icon').setScale(0.5);
-        const text3 = this.add.text(-w * 0.05, startY + spacingY * 2, 'зупиняє всі предмети на 5 секунд', textStyle).setOrigin(0, 0.5);
-
-        this.contentContainer.add([item1, text1, item2, icon2, text2, item3, icon3, text3]);
+        this.contentContainer.add(tips);
     }
 }

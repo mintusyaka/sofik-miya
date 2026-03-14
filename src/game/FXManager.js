@@ -48,7 +48,7 @@ export default class FXManager {
 
     _onGoodCollect(x, y, time) {
         this._showRing(x, y, 'fx_collect_good');
-        this._showFloatingText(x, y, '+10 очок', '#00ff00');
+        this._showFloatingText(x, y, '+10', '#009c00ff');
     }
 
     _onBadCollect(x, y, time) {

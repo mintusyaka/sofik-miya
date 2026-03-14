@@ -20,11 +20,33 @@ export default class VictoryHandler {
         // Halt world
         scene.physics.pause();
         scene.anims.pauseAll();
-        scene.sound.stopAll();
+        
+        // Stop gameplay-specific loops but keep menu music
+        const wind = scene.sound.get('wind');
+        if (wind) wind.stop();
+        
         scene.sound.play('victory');
 
-        // Darken overlay
-        scene.add.rectangle(width / 2, height / 2, width, height, 0x000000, 0.4).setDepth(20);
+        // Darken overlay (Removed by user request)
+        // scene.add.rectangle(width / 2, height / 2, width, height, 0x000000, 0.4).setDepth(20);
+
+        // Victory light effect
+        const sun = scene.add.image(width / 2, height / 2 - 200, 'sunlight')
+            .setDepth(20).setDisplaySize(width * 1.5, width * 1.5).setAlpha(0);
+
+        scene.tweens.add({
+            targets: sun,
+            alpha: 0.7,
+            duration: 800,
+            ease: 'Power2'
+        });
+
+        scene.tweens.add({
+            targets: sun,
+            angle: 360,
+            duration: 10000,
+            repeat: -1
+        });
 
         // Reward banner
         const rewardImg = scene.add.image(width / 2, height / 2 - 200, 'reward')
@@ -39,16 +61,12 @@ export default class VictoryHandler {
         });
 
         // Play again button
-        const btn = scene.add.image(width / 2, height / 2 + 200, 'item_good')
-            .setDepth(21).setInteractive().setScale(1.5);
+        const btn = scene.add.image(width / 2, height / 2 + 250, 'ui_btn_restart')
+            .setDepth(21).setInteractive().setScale(1);
 
-        scene.add.text(width / 2, height / 2 + 300, 'ЗІГРАТИ ЩЕ', {
-            fontSize: '48px', fontFamily: 'Arial', color: '#fff', fontStyle: 'bold',
-        }).setOrigin(0.5).setDepth(21);
-
-        btn.on('pointerout', () => scene.tweens.add({ targets: btn, scale: 1.5, duration: 100 }));
-        btn.on('pointerover', () => scene.tweens.add({ targets: btn, scale: 1.6, duration: 100 }));
-        btn.on('pointerdown', () => scene.tweens.add({ targets: btn, scale: 1.4, duration: 100 }));
+        btn.on('pointerout', () => scene.tweens.add({ targets: btn, scale: 1, duration: 100 }));
+        btn.on('pointerover', () => scene.tweens.add({ targets: btn, scale: 1.05, duration: 100 }));
+        btn.on('pointerdown', () => scene.tweens.add({ targets: btn, scale: 0.95, duration: 100 }));
         btn.on('pointerup', () => {
             scene.scene.stop('HUDScene');
             scene.scene.restart();
